@@ -1,0 +1,54 @@
+package be.repository;
+
+import be.config.JpaConfig;
+import be.entity.Message;
+import be.entity.User;
+import jakarta.persistence.EntityManager;
+
+import java.util.List;
+
+public class MessageRepository {
+    private EntityManager em = JpaConfig.getEntityManager();
+
+    // Save(entity)
+    public void saveMessage(EntityManager em,Message message) {
+        em.getTransaction().begin();
+        em.persist(message);
+        em.getTransaction().commit();
+    }
+
+    // FindbyID(id)
+    public Message findMessageById(EntityManager em, int messageId) {
+        return em.find(Message.class, messageId);
+    }
+
+    // FindAll()
+    public List<Message> findAllMessages(EntityManager em) {
+        return em.createQuery("SELECT m FROM Message m", Message.class).getResultList();
+    }
+    public List<Message> findMessagesBySender(User user) {
+        return em.createQuery(
+                        "SELECT m FROM Message m WHERE m.fromUser = :user", Message.class)
+                .setParameter("user", user)
+                .getResultList();
+    }
+
+    // UpdateById(id)
+    public void updateMessage(EntityManager em, int messageId) {
+        Message message = em.find(Message.class, messageId);
+        if (message != null) {
+            em.getTransaction().begin();
+            em.getTransaction().commit();
+        }
+    }
+
+    // delete(id)
+    public void deleteMessage(EntityManager em, int messageId) {
+        em.getTransaction().begin();
+        Message message = em.find(Message.class, messageId);
+        if(message != null) {
+            em.remove(message);
+        }
+        em.getTransaction().commit();
+    }
+}
