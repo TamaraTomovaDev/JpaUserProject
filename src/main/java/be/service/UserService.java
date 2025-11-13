@@ -1,7 +1,6 @@
 package be.service;
 
 import be.config.JpaConfig;
-import be.entity.Message;
 import be.entity.User;
 import be.repository.UserRepository;
 import jakarta.persistence.EntityManager;
@@ -31,9 +30,9 @@ public class UserService {
         return users;
     }
 
-    public void updateUser(int id) {
+    public void updateUser(int id, String newCity) {
         EntityManager em = JpaConfig.getEntityManager();
-        userRepository.updateUser(em, id);
+        userRepository.updateUser(em, id, newCity);
         em.close();
     }
 

@@ -1,14 +1,12 @@
 package be.repository;
 
 import be.config.JpaConfig;
-import be.entity.Message;
 import be.entity.User;
 import jakarta.persistence.EntityManager;
 
 import java.util.List;
 
 public class UserRepository {
-    private EntityManager em = JpaConfig.getEntityManager();
 
     // Save(entity)
     public void saveUser(EntityManager em, User user) {
@@ -28,10 +26,11 @@ public class UserRepository {
     }
 
     // UpdateById(id)
-    public void updateUser(EntityManager em, int id) {
-        User user = em.find(User.class, id);
-        if (user != null) {
+    public void updateUser(EntityManager em, int id, String newCity) {
+        User u = em.find(User.class, id);
+        if (u != null) {
             em.getTransaction().begin();
+            u.setCity(newCity);
             em.getTransaction().commit();
         }
     }

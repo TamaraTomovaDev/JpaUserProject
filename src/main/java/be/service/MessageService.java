@@ -7,9 +7,11 @@ import be.repository.MessageRepository;
 import jakarta.persistence.EntityManager;
 
 import java.util.List;
+import java.util.Objects;
 
 public class MessageService {
     MessageRepository messageRepository = new MessageRepository();
+
     public void saveMessage(Message message) {
         EntityManager em = JpaConfig.getEntityManager();
         messageRepository.saveMessage(em, message);
@@ -30,13 +32,15 @@ public class MessageService {
         return messages;
     }
     public List<Message> findMessagesBySender(User user) {
-        return messageRepository.findMessagesBySender(user);
+        EntityManager em = JpaConfig.getEntityManager();
+        List<Message> messages = messageRepository.findMessagesBySender(em, user);
+        em.close();
+        return messages;
     }
 
-
-    public void updateMessage(int messageId) {
+    public void updateMessage(int messageId, String newSubject, String newContent) {
         EntityManager em = JpaConfig.getEntityManager();
-        messageRepository.updateMessage(em, messageId);
+        messageRepository.updateMessage(em, messageId, newSubject, newContent);
         em.close();
     }
 
@@ -44,5 +48,12 @@ public class MessageService {
         EntityManager em = JpaConfig.getEntityManager();
         messageRepository.deleteMessage(em, messageId);
         em.close();
+    }
+
+    public List<Object[]> getMessageStats() {
+        EntityManager em = JpaConfig.getEntityManager();
+        List<Object[]> stats = messageRepository.getMessages(em);
+        em.close();
+        return stats;
     }
 }
