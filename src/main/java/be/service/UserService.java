@@ -4,7 +4,6 @@ import be.config.JpaConfig;
 import be.entity.User;
 import be.repository.UserRepository;
 import jakarta.persistence.EntityManager;
-
 import java.util.List;
 
 public class UserService {

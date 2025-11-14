@@ -1,9 +1,7 @@
 package be.repository;
 
-import be.config.JpaConfig;
 import be.entity.User;
 import jakarta.persistence.EntityManager;
-
 import java.util.List;
 
 public class UserRepository {

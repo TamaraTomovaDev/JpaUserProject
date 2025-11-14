@@ -1,12 +1,9 @@
 package be.repository;
 
-import be.config.JpaConfig;
 import be.entity.Message;
 import be.entity.User;
 import jakarta.persistence.EntityManager;
-
 import java.util.List;
-import java.util.Objects;
 
 public class MessageRepository {
 

@@ -6,7 +6,6 @@ import be.service.MessageService;
 import be.service.UserService;
 
 import java.util.List;
-import java.util.Objects;
 import java.util.Scanner;
 
 public class MessageController {

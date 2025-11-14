@@ -61,7 +61,6 @@ public class MainApp {
             System.out.println("Inhoud: " + m.getContent());
         });
 
-
         System.out.println("\nBerichten verstuurd door " + u2.getFirstName() + ":");
         messageService.findMessagesBySender(u2).forEach(m -> {
             System.out.println("---------------");

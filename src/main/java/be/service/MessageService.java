@@ -5,9 +5,7 @@ import be.entity.Message;
 import be.entity.User;
 import be.repository.MessageRepository;
 import jakarta.persistence.EntityManager;
-
 import java.util.List;
-import java.util.Objects;
 
 public class MessageService {
     MessageRepository messageRepository = new MessageRepository();
